@@ -201,6 +201,33 @@
         <p class="cart-status visually-hidden" role="status" aria-live="polite"></p>
       </section>
 
+      <section
+        class="meal-showcase"
+        id="meal-showcase"
+        aria-labelledby="meal-showcase-title"
+        aria-roledescription="carousel"
+      >
+        <div class="meal-showcase-slides" aria-label="Meal photos"></div>
+        <div class="meal-showcase-shade" aria-hidden="true"></div>
+        <div class="meal-showcase-copy">
+          <p class="meal-showcase-kicker">A taste of Heritage Kitchen</p>
+          <h2 class="meal-showcase-title" id="meal-showcase-title">Jollof rice &amp; chicken</h2>
+          <p class="meal-showcase-price" id="meal-showcase-price">Sample price: ₦8,500</p>
+          <a class="meal-showcase-link" href="#dishes">Explore the menu <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="meal-showcase-controls" role="group" aria-label="Meal slideshow controls">
+          <button class="meal-showcase-control" type="button" data-meal-previous aria-label="Previous meal">←</button>
+          <span class="meal-showcase-count" id="meal-showcase-count">01 / 24</span>
+          <button
+            class="meal-showcase-control meal-showcase-toggle"
+            type="button"
+            data-meal-toggle
+            aria-label="Pause slideshow"
+            aria-pressed="false"
+          >Ⅱ</button>
+          <button class="meal-showcase-control" type="button" data-meal-next aria-label="Next meal">→</button>
+        </div>
+      </section>
 
     </main>
 
