@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c34">
+    <title>Menu | Heritage Kitchen</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body class="menu-page">
+    <header class="site-header">
+      <a class="brand-mark" href="index.html" aria-label="Home">
+        <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
+          <path class="mark-steam" d="M17 15c-3-3 3-4 0-8m8 8c-3-3 3-4 0-8m8 8c-3-3 3-4 0-8" />
+          <path class="mark-bowl" d="M9 22h30c-1 10-7 16-15 16S10 32 9 22Z" />
+          <path class="mark-base" d="M16 42h16" />
+        </svg>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-toggle-label">Menu</span>
+        <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link is-current" href="menu.html" aria-current="page">Menu</a>
+        <a class="nav-link" href="about.html">Our kitchen</a>
+        <a class="nav-link" href="contact.html">Find us</a>
+        <a class="nav-action" href="reservations.html">Reserve a table</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="menu-page-hero" aria-labelledby="menu-page-title">
+        <p>From our kitchen</p>
+        <h1 id="menu-page-title">Nigerian favourites, ready to share.</h1>
+        <span>Sample prices in NGN · final prices confirmed before ordering</span>
+      </section>
+
+      <section class="menu-section" id="dishes" aria-labelledby="dishes-title">
+        <div class="menu-section-inner">
+          <header class="menu-section-header">
+            <div>
+              <p class="menu-eyebrow">The full menu</p>
+              <h2 id="dishes-title">Choose your favourites</h2>
+            </div>
+            <div class="menu-tools">
+              <label class="menu-search">
+                <span class="visually-hidden">Search dishes</span>
+                <input id="menu-search-input" type="search" placeholder="Search dishes" autocomplete="off">
+              </label>
+              <button class="review-order" type="button" data-open-cart aria-haspopup="dialog" aria-controls="order-cart">
+                View order (<span id="cart-footer-count">0</span>)<span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="dish-grid">
+            <article class="dish-item" data-dish-id="jollof-rice-chicken"><img src="Assets/Nigerian_Jollof_Rice_with_chicken_31f610fa.jpg" alt="Jollof rice served with chicken"><div class="dish-caption"><h3>Jollof rice &amp; chicken</h3><div class="dish-order-row"><span>₦8,500</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="egusi-pounded-yam"><img src="Assets/Nigerian_Egusi_soup_and_pounded_a19e792b.jpg" alt="Egusi soup served with pounded yam"><div class="dish-caption"><h3>Egusi &amp; pounded yam</h3><div class="dish-order-row"><span>₦9,500</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="suya-vegetables"><img src="Assets/Nigerian_Suya_with_vegetables_d2c9e621.jpg" alt="Nigerian suya served with vegetables"><div class="dish-caption"><h3>Suya with vegetables</h3><div class="dish-order-row"><span>₦8,000</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="efo-riro-eba"><img src="Assets/Nigerian_Efo_Riro_with_eba_e9eefd95.jpg" alt="Efo riro served with eba"><div class="dish-caption"><h3>Efo riro &amp; eba</h3><div class="dish-order-row"><span>₦8,500</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="afang-soup-eba"><img src="Assets/Afang_soup_with_eba_c26e89a7.jpg" alt="Afang soup with eba"><div class="dish-caption"><h3>Afang soup &amp; eba</h3><div class="dish-order-row"><span>₦10,000</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="akara-pap"><img src="Assets/Akara_with_pap_served_0b9a83c0.jpg" alt="Akara served with pap"><div class="dish-caption"><h3>Akara &amp; pap</h3><div class="dish-order-row"><span>₦4,500</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="banga-soup"><img src="Assets/Nigerian_Banga_Soup_served_with_c51def5b.jpg" alt="Banga soup"><div class="dish-caption"><h3>Banga soup</h3><div class="dish-order-row"><span>₦8,500</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="bitterleaf-soup-fufu"><img src="Assets/Nigerian_bitterleaf_soup_with_fufu_d2307da2.jpg" alt="Bitterleaf soup with fufu"><div class="dish-caption"><h3>Bitterleaf soup &amp; fufu</h3><div class="dish-order-row"><span>₦9,000</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="catfish-pepper-soup"><img src="Assets/Nigerian_catfish_pepper_soup_served_6e4e1c49.jpg" alt="Catfish pepper soup"><div class="dish-caption"><h3>Catfish pepper soup</h3><div class="dish-order-row"><span>₦14,000</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="coconut-rice-chicken"><img src="Assets/Nigerian_coconut_rice_with_chicken_5291d7aa.jpg" alt="Coconut rice with chicken"><div class="dish-caption"><h3>Coconut rice &amp; chicken</h3><div class="dish-order-row"><span>₦9,500</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="edikang-ikong-fufu"><img src="Assets/Edikang_Ikong_with_fufu_served_739ec293.jpg" alt="Edikang Ikong with fufu"><div class="dish-caption"><h3>Edikang Ikong &amp; fufu</h3><div class="dish-order-row"><span>₦10,500</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="fried-rice-chicken"><img src="Assets/Nigerian_fried_rice_with_chicken_28b8b4c8.jpg" alt="Fried rice with chicken"><div class="dish-caption"><h3>Fried rice &amp; chicken</h3><div class="dish-order-row"><span>₦9,000</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="goat-meat-stew"><img src="Assets/Nigerian_goat_meat_stew_served_16f633da.jpg" alt="Goat meat stew"><div class="dish-caption"><h3>Goat meat stew</h3><div class="dish-order-row"><span>₦11,500</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="groundnut-soup-yam"><img src="Assets/Nigerian_Groundnut_Soup_with_yam_cedb6de6.jpg" alt="Groundnut soup with yam"><div class="dish-caption"><h3>Groundnut soup &amp; yam</h3><div class="dish-order-row"><span>₦9,000</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="grilled-tilapia-pepper"><img src="Assets/Grilled_tilapia_with_pepper_sauce_86dd52f8.jpg" alt="Grilled tilapia with pepper sauce"><div class="dish-caption"><h3>Grilled tilapia &amp; pepper sauce</h3><div class="dish-order-row"><span>₦16,000</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="moi-moi"><img src="Assets/Nigerian_Moi_Moi_in_dish_b4831180.jpg" alt="Moi moi"><div class="dish-caption"><h3>Moi moi</h3><div class="dish-order-row"><span>₦3,500</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="native-rice-seafood"><img src="Assets/Nigerian_Native_Rice_with_seafood_4b95ddf7.jpg" alt="Native rice with seafood"><div class="dish-caption"><h3>Native rice &amp; seafood</h3><div class="dish-order-row"><span>₦13,500</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="ofada-rice-sauce"><img src="Assets/Nigerian_Ofada_Rice_with_sauce_5efeac64.jpg" alt="Ofada rice with sauce"><div class="dish-caption"><h3>Ofada rice &amp; sauce</h3><div class="dish-order-row"><span>₦10,000</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="ogbono-pounded-yam"><img src="Assets/Nigerian_Ogbono_Soup_with_pounde…_02da3802.jpg" alt="Ogbono soup with pounded yam"><div class="dish-caption"><h3>Ogbono soup &amp; pounded yam</h3><div class="dish-order-row"><span>₦9,000</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="okra-soup-eba"><img src="Assets/Nigerian_Okra_Soup_with_Eba_3cc5ba30.jpg" alt="Okra soup with eba"><div class="dish-caption"><h3>Okra soup &amp; eba</h3><div class="dish-order-row"><span>₦8,000</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="pepper-soup-goat"><img src="Assets/Nigerian_Pepper_Soup_with_goat_774f5749.jpg" alt="Pepper soup with goat meat"><div class="dish-caption"><h3>Pepper soup &amp; goat meat</h3><div class="dish-order-row"><span>₦13,000</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="oha-soup-pounded-yam"><img src="Assets/Oha_soup_with_pounded_yam_dc844c90.jpg" alt="Oha soup with pounded yam"><div class="dish-caption"><h3>Oha soup &amp; pounded yam</h3><div class="dish-order-row"><span>₦9,500</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="grilled-goat-meat"><img src="Assets/Spicy_grilled_goat_meat_served_677b1c50.jpg" alt="Spicy grilled goat meat"><div class="dish-caption"><h3>Spicy grilled goat meat</h3><div class="dish-order-row"><span>₦13,500</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+            <article class="dish-item" data-dish-id="white-rice-tomato-stew"><img src="Assets/White_rice_with_tomato_stew_d97ff582.jpg" alt="White rice with tomato stew"><div class="dish-caption"><h3>White rice &amp; tomato stew</h3><div class="dish-order-row"><span>₦6,500</span><button class="dish-choose" type="button" data-add-to-cart>Choose</button></div></div></article>
+          </div>
+
+          <footer class="menu-section-footer">
+            <nav class="menu-pagination" aria-label="Menu pages">
+              <button class="menu-page-button menu-page-previous" type="button" aria-label="Previous dishes"><span aria-hidden="true">←</span> Previous</button>
+              <span id="menu-page-count" aria-live="polite">Page 1 of 3</span>
+              <button class="menu-page-button menu-page-next" type="button" aria-label="Next dishes">Next <span aria-hidden="true">→</span></button>
+            </nav>
+          </footer>
+        </div>
+
+        <dialog class="order-cart" id="order-cart" aria-labelledby="order-cart-title" aria-describedby="cart-note">
+          <div class="cart-panel-header"><h3 id="order-cart-title">Your order</h3><button class="cart-close" type="button" aria-label="Close order">×</button></div>
+          <p class="cart-empty">Your order is empty. Choose a dish to get started.</p>
+          <ul class="cart-items" aria-label="Dishes in your order"></ul>
+          <p class="cart-note" id="cart-note">Menu prices are sample estimates. We’ll confirm your final total before ordering; online checkout isn’t available yet.</p>
+          <button class="checkout-button" type="button" disabled>Checkout unavailable</button>
+        </dialog>
+        <p class="cart-status visually-hidden" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="menu-story-scroll" aria-label="Explore the Heritage Kitchen menu">
+        <div class="menu-story-sticky">
+          <div class="menu-story-track">
+            <article class="menu-feature-panel menu-feature-rice">
+              <p class="section-kicker">Rice, richly made</p>
+              <h2>From smoky jollof to fragrant coconut rice.</h2>
+              <p>Explore generous rice dishes cooked for the middle of the table.</p>
+            </article>
+            <article class="menu-feature-panel menu-feature-soup">
+              <p class="section-kicker">Soups &amp; swallows</p>
+              <h2>Comfort with a spoon and a story.</h2>
+              <p>Rich Nigerian soups paired with familiar favourites from our kitchen.</p>
+            </article>
+            <article class="menu-feature-panel menu-feature-grill">
+              <p class="section-kicker">From the grill</p>
+              <h2>Smoke, spice, and generous plates.</h2>
+              <p>Discover suya and grilled favourites made for sharing.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand"><p class="footer-mark" aria-hidden="true">HK</p><p>Heritage Kitchen</p></div>
+      <div class="footer-message"><p>Come hungry. Leave with a story.</p><a href="reservations.html">Reserve your seat <span aria-hidden="true">↗</span></a></div>
+      <div class="footer-details"><p>Nigerian cooking · made for sharing</p><div><a href="menu.html">Menu</a><a href="index.html#heritage">Our heritage</a><a href="contact.html">Find us</a></div><small>© <span id="footer-year">2026</span> Heritage Kitchen</small></div>
+    </footer>
+  </body>
+</html>

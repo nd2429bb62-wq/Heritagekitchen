@@ -70,8 +70,30 @@ if (dishGrid && menuPagePrevious && menuPageNext && menuPageCount) {
   const dishes = [...dishGrid.querySelectorAll(".dish-item")];
   let currentPage = 0;
   let itemsPerPage = 0;
+  const menuSearchInput = document.querySelector("#menu-search-input");
 
   function renderDishPage() {
+    if (document.body.classList.contains("menu-page")) {
+      const query = menuSearchInput?.value.trim().toLowerCase() || "";
+      const matchingDishes = dishes.filter((dish) => dish.textContent.toLowerCase().includes(query));
+      itemsPerPage = 8;
+      const pageTotal = Math.max(1, Math.ceil(matchingDishes.length / itemsPerPage));
+      currentPage = Math.max(0, Math.min(currentPage, pageTotal - 1));
+      const firstDish = currentPage * itemsPerPage;
+
+      dishes.forEach((dish) => {
+        dish.hidden = true;
+      });
+      matchingDishes.forEach((dish, index) => {
+        dish.hidden = index < firstDish || index >= firstDish + itemsPerPage;
+      });
+
+      menuPageCount.textContent = `Page ${currentPage + 1} of ${pageTotal}`;
+      menuPagePrevious.disabled = currentPage === 0;
+      menuPageNext.disabled = currentPage === pageTotal - 1;
+      return;
+    }
+
     const columns = getComputedStyle(dishGrid).gridTemplateColumns.trim().split(/\s+/).length;
     const nextItemsPerPage = columns * 2;
 
@@ -101,10 +123,52 @@ if (dishGrid && menuPagePrevious && menuPageNext && menuPageCount) {
     currentPage += 1;
     renderDishPage();
   });
-  [window.matchMedia("(max-width: 900px)"), window.matchMedia("(max-width: 620px)")].forEach((breakpoint) => {
-    breakpoint.addEventListener("change", renderDishPage);
+  menuSearchInput?.addEventListener("input", () => {
+    currentPage = 0;
+    renderDishPage();
   });
+  if (!document.body.classList.contains("menu-page")) {
+    [window.matchMedia("(max-width: 900px)"), window.matchMedia("(max-width: 620px)")].forEach((breakpoint) => {
+      breakpoint.addEventListener("change", renderDishPage);
+    });
+  }
   renderDishPage();
+}
+
+const menuStoryScroll = document.querySelector(".menu-story-scroll");
+const menuStoryTrack = document.querySelector(".menu-story-track");
+const menuFeaturePanels = [...document.querySelectorAll(".menu-feature-panel")];
+
+if (menuStoryScroll && menuStoryTrack) {
+  let menuStoryFrame = 0;
+
+  function updateMenuStory() {
+    menuStoryFrame = 0;
+    const bounds = menuStoryScroll.getBoundingClientRect();
+    const scrollRange = Math.max(1, menuStoryScroll.offsetHeight - window.innerHeight);
+    const progress = Math.max(0, Math.min(1, -bounds.top / scrollRange));
+    const availableTravel = Math.max(0, menuStoryTrack.scrollWidth - window.innerWidth);
+    menuStoryTrack.style.transform = `translate3d(${-progress * availableTravel}px, 0, 0)`;
+
+    const viewportCenter = window.innerWidth / 2;
+    menuFeaturePanels.forEach((panel) => {
+      const panelBounds = panel.getBoundingClientRect();
+      const panelCenter = panelBounds.left + panelBounds.width / 2;
+      const distance = Math.min(1, Math.abs(panelCenter - viewportCenter) / viewportCenter);
+      const scale = 1.04 - distance * 0.1;
+      panel.style.setProperty("--panel-scale", scale.toFixed(3));
+    });
+  }
+
+  function requestMenuStoryUpdate() {
+    if (!menuStoryFrame) {
+      menuStoryFrame = window.requestAnimationFrame(updateMenuStory);
+    }
+  }
+
+  window.addEventListener("scroll", requestMenuStoryUpdate, { passive: true });
+  window.addEventListener("resize", requestMenuStoryUpdate);
+  updateMenuStory();
 }
 
 if (cartDialog instanceof HTMLDialogElement) {
