@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c34">
+    <title>Our Kitchen | Heritage Kitchen</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body class="about-page">
+    <header class="site-header">
+      <a class="brand-mark" href="index.html" aria-label="Home">
+        <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
+          <path class="mark-steam" d="M17 15c-3-3 3-4 0-8m8 8c-3-3 3-4 0-8m8 8c-3-3 3-4 0-8" />
+          <path class="mark-bowl" d="M9 22h30c-1 10-7 16-15 16S10 32 9 22Z" />
+          <path class="mark-base" d="M16 42h16" />
+        </svg>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-toggle-label">Menu</span>
+        <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="menu.html">Menu</a>
+        <a class="nav-link is-current" href="about.html" aria-current="page">Our kitchen</a>
+        <a class="nav-link" href="#location">Find us</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="about-hero" aria-labelledby="about-title">
+        <img src="Assets/Nigerian_bitterleaf_soup_with_fufu_d2307da2.jpg" alt="A generous Nigerian soup served at Heritage Kitchen">
+        <div class="about-hero-copy">
+          <p class="section-kicker">Our restaurant</p>
+          <h1 id="about-title">Food with a memory. A table with room for everyone.</h1>
+          <p>Heritage Kitchen celebrates Nigerian recipes through generous portions, thoughtful hospitality, and ingredients cooked to feel familiar from the first bite.</p>
+          <a class="about-primary-link" href="#reservations">Book a table <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="about-story" aria-labelledby="story-heading">
+        <p class="section-kicker">Our story</p>
+        <h2 id="story-heading">Built around the Nigerian table.</h2>
+        <div class="about-story-grid">
+          <p>We cook for the way people really gather: plates passing hand to hand, bowls returning for seconds, and conversations that stay after the meal.</p>
+          <p>Our kitchen brings regional Nigerian traditions together with seasonal produce and a warm, contemporary dining experience.</p>
+        </div>
+      </section>
+
+      <section class="about-delivery" aria-labelledby="delivery-heading">
+        <div>
+          <p class="section-kicker">Delivery &amp; takeaway</p>
+          <h2 id="delivery-heading">Heritage, delivered carefully.</h2>
+        </div>
+        <div class="delivery-steps">
+          <article><span>01</span><h3>Choose</h3><p>Browse the menu and add dishes for pickup or local delivery.</p></article>
+          <article><span>02</span><h3>We pack</h3><p>Your meal is prepared fresh and sealed for a comfortable journey.</p></article>
+          <article><span>03</span><h3>At your table</h3><p>Typical local delivery is 45–60 minutes, with live timing confirmed at checkout.</p></article>
+        </div>
+        <a class="about-text-link" href="menu.html">Explore delivery dishes <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="about-chefs" aria-labelledby="chefs-heading">
+        <header>
+          <p class="section-kicker">Our chefs</p>
+          <h2 id="chefs-heading">The hands behind the kitchen.</h2>
+        </header>
+        <div class="chef-grid">
+          <article class="chef-card">
+            <div class="chef-monogram">AO</div>
+            <p class="chef-role">Executive Chef</p>
+            <h3>Amara Okoye</h3>
+            <p>Grounded in family cooking and regional Nigerian recipes, Amara leads the menu with balance, spice, and generosity.</p>
+          </article>
+          <article class="chef-card">
+            <div class="chef-monogram">TA</div>
+            <p class="chef-role">Head of Grill</p>
+            <h3>Tunde Adebayo</h3>
+            <p>Tunde oversees the flame: suya spice, smoky fish, and slow-built marinades that make the grill distinctive.</p>
+          </article>
+          <article class="chef-card">
+            <div class="chef-monogram">EN</div>
+            <p class="chef-role">Pastry &amp; Sweets</p>
+            <h3>Esi Nwosu</h3>
+            <p>Esi brings bright finishes and nostalgic Nigerian flavors to desserts, drinks, and the end of every meal.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-location" id="location" aria-labelledby="location-heading">
+        <div class="location-copy">
+          <p class="section-kicker">Location</p>
+          <h2 id="location-heading">Find your way to our table.</h2>
+          <address>12 Admiralty Way<br>Lekki Phase 1, Lagos, Nigeria</address>
+          <dl>
+            <div><dt>Monday–Thursday</dt><dd>12:00–22:00</dd></div>
+            <div><dt>Friday–Saturday</dt><dd>12:00–23:00</dd></div>
+            <div><dt>Sunday</dt><dd>12:00–21:00</dd></div>
+          </dl>
+          <a class="about-text-link" href="https://maps.google.com/?q=Admiralty+Way+Lekki+Lagos" target="_blank" rel="noreferrer">Open in Maps <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="location-map" aria-hidden="true">
+          <span class="map-road map-road-one"></span>
+          <span class="map-road map-road-two"></span>
+          <span class="map-pin"><i></i>Heritage Kitchen</span>
+        </div>
+      </section>
+
+      <section class="about-reservations" id="reservations" aria-labelledby="reservations-heading">
+        <div class="reservation-intro">
+          <p class="section-kicker">Reservations</p>
+          <h2 id="reservations-heading">Save a seat.</h2>
+          <p>For parties of seven or more, contact our events team so we can plan your table properly.</p>
+        </div>
+        <form class="reservation-form" action="#" method="post">
+          <label>Name<input name="name" type="text" autocomplete="name" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Date<input name="date" type="date" required></label>
+          <label>Time<select name="time" required><option value="">Select time</option><option>12:00</option><option>14:00</option><option>16:30</option><option>18:30</option><option>20:30</option></select></label>
+          <label>Guests<select name="guests" required><option value="">Party size</option><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option></select></label>
+          <label class="reservation-notes">Notes<textarea name="notes" rows="3" placeholder="Occasion, accessibility, or dietary needs"></textarea></label>
+          <button type="submit">Request reservation <span aria-hidden="true">→</span></button>
+          <p class="reservation-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="about-reports" aria-labelledby="reports-heading">
+        <header>
+          <p class="section-kicker">Reports &amp; reviews</p>
+          <h2 id="reports-heading">What people are saying.</h2>
+        </header>
+        <div class="report-grid">
+          <article class="report-feature">
+            <p>House review</p>
+            <strong>4.9</strong>
+            <span>guest rating</span>
+            <blockquote>“Warm, vibrant, and deeply satisfying. A table you want to stay at.”</blockquote>
+          </article>
+          <article>
+            <p>Local guide · 2026</p>
+            <h3>One of Lagos’s memorable Nigerian dining rooms</h3>
+            <a href="#">Read report <span aria-hidden="true">→</span></a>
+          </article>
+          <article>
+            <p>Community report · 2025</p>
+            <h3>Supporting local growers and neighborhood cooks</h3>
+            <a href="#">View report <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-socials" id="socials" aria-labelledby="socials-heading">
+        <p class="section-kicker">Follow along</p>
+        <h2 id="socials-heading">A seat at our table, wherever you are.</h2>
+        <div class="social-links">
+          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">Facebook <span aria-hidden="true">↗</span></a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noreferrer">TikTok <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand"><p class="footer-mark" aria-hidden="true">HK</p><p>Heritage Kitchen</p></div>
+      <div class="footer-message"><p>Come hungry. Leave with a story.</p><a href="#reservations">Reserve your seat <span aria-hidden="true">↗</span></a></div>
+      <div class="footer-details"><p>Nigerian cooking · made for sharing</p><div><a href="menu.html">Menu</a><a href="about.html">Our heritage</a><a href="#location">Find us</a></div><small>© <span id="footer-year">2026</span> Heritage Kitchen</small></div>
+    </footer>
+  </body>
+</html>

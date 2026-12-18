@@ -28,7 +28,7 @@
         <a class="nav-link" href="menu.html">Menu</a>
         <a class="nav-link" href="about.html">Our kitchen</a>
         <a class="nav-link" href="contact.html">Find us</a>
-        <a class="nav-action" href="reservations.html">Reserve a table</a>
+        <a class="nav-action" href="#order-cart" data-open-cart aria-haspopup="dialog" aria-controls="order-cart">View order<span class="nav-cart-count" data-cart-count hidden></span></a>
       </nav>
     </header>
 
@@ -57,13 +57,13 @@
 
       <section class="slide story-slide" id="story" aria-labelledby="story-title">
         <div class="story-copy">
-          <h2 id="story-title">Your next favourite is on the menu.</h2>
-          <p>Explore Nigerian soups, rice, and grilled favourites. Find something you love and order it from Heritage Kitchen.</p>
+          <h2 id="story-title">Your next meal is on the menu.</h2>
+          <p>Explore Nigerian soups, rice, and grilled dishes. Find something you love and order it from Heritage Kitchen.</p>
           <a class="story-link" href="#dishes">Explore meals to order <span aria-hidden="true">→</span></a>
         </div>
         <figure class="story-image">
           <img src="Assets/Nigerian_bitterleaf_soup_with_fufu_d2307da2.jpg" alt="Bitterleaf soup served with fufu">
-          <figcaption>Find a new favourite at Heritage Kitchen.</figcaption>
+          <figcaption>Find something new at Heritage Kitchen.</figcaption>
         </figure>
       </section>
 
@@ -72,7 +72,7 @@
           <header class="menu-section-header">
             <div>
               <p class="menu-eyebrow">From our kitchen</p>
-              <h2 id="dishes-title">Choose your favourites</h2>
+              <h2 id="dishes-title">Choose your dishes</h2>
               <p class="menu-intro">Sample prices in NGN; confirm final prices before ordering.</p>
             </div>
           </header>
@@ -177,11 +177,7 @@
           </div>
 
           <footer class="menu-section-footer">
-            <nav class="menu-pagination" aria-label="Menu pages">
-              <button class="menu-page-button menu-page-previous" type="button" aria-label="Previous dishes" disabled><span aria-hidden="true">←</span> Previous</button>
-              <span id="menu-page-count" aria-live="polite">Page 1 of 3</span>
-              <button class="menu-page-button menu-page-next" type="button" aria-label="Next dishes">Next <span aria-hidden="true">→</span></button>
-            </nav>
+            <a class="see-more-menu" href="menu.html">See more <span aria-hidden="true">→</span></a>
             <button class="review-order" type="button" data-open-cart aria-haspopup="dialog" aria-controls="order-cart">
               View order (<span id="cart-footer-count">0</span>)<span aria-hidden="true">→</span>
             </button>
@@ -219,6 +215,32 @@
           <button class="meal-showcase-control" type="button" data-meal-previous aria-label="Previous meal">←</button>
           <span class="meal-showcase-count" id="meal-showcase-count">01 / 24</span>
           <button class="meal-showcase-control" type="button" data-meal-next aria-label="Next meal">→</button>
+        </div>
+      </section>
+
+      <section class="home-delivery" id="delivery" aria-labelledby="delivery-title">
+        <div class="home-delivery-heading">
+          <p class="section-kicker">Delivery &amp; takeaway</p>
+          <h2 id="delivery-title">Heritage, wherever you are.</h2>
+          <p>Enjoy your favourites at home, at work, or around a table of your own. Choose pickup or local delivery and we’ll prepare every dish with care.</p>
+          <a class="home-delivery-link" href="menu.html">Order from the menu <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="home-delivery-steps">
+          <article>
+            <span>01</span>
+            <h3>Choose your dishes</h3>
+            <p>Browse the menu and build a meal for one or for everyone.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Pick pickup or delivery</h3>
+            <p>Collect at the restaurant or arrange local delivery to your address.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>We cook it fresh</h3>
+            <p>Your order is prepared and packed carefully, with delivery timing confirmed with you.</p>
+          </article>
         </div>
       </section>
 

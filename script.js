@@ -1,220 +1,171 @@
-const menuToggle = document.querySelector(".menu-toggle");
-const primaryNavigation = document.querySelector(".primary-navigation");
-const welcomeVideo = document.querySelector(".welcome-video");
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const $ = (selector, scope = document) => scope.querySelector(selector);
+const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
-if (welcomeVideo && prefersReducedMotion.matches) {
-  welcomeVideo.pause();
-  welcomeVideo.removeAttribute("autoplay");
-}
+// Navigation
+const menuToggle = $(".menu-toggle");
+const navigation = $(".primary-navigation");
 
 function closeNavigation() {
-  menuToggle.setAttribute("aria-expanded", "false");
-  primaryNavigation.classList.remove("is-open");
+  menuToggle?.setAttribute("aria-expanded", "false");
+  navigation?.classList.remove("is-open");
 }
 
-menuToggle.addEventListener("click", () => {
-  const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!isExpanded));
-  primaryNavigation.classList.toggle("is-open", !isExpanded);
+menuToggle?.addEventListener("click", () => {
+  const open = menuToggle.getAttribute("aria-expanded") !== "true";
+  menuToggle.setAttribute("aria-expanded", String(open));
+  navigation?.classList.toggle("is-open", open);
 });
 
-document.addEventListener("click", (event) => {
-  if (!(event.target instanceof Element)) {
-    return;
-  }
-
-  const link = event.target.closest("a");
-  if (!link) {
-    return;
-  }
-
-  const href = link.getAttribute("href");
-  if (href && href.startsWith("#")) {
-    const target = document.querySelector(href);
-    if (target) {
-      event.preventDefault();
-      target.scrollIntoView({ behavior: prefersReducedMotion.matches ? "auto" : "smooth" });
-    }
-  }
-
-  if (primaryNavigation.contains(link)) {
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
     closeNavigation();
   }
 });
 
-const dishGrid = document.querySelector(".dish-grid");
-const cartFooterCount = document.querySelector("#cart-footer-count");
-const cartItems = document.querySelector(".cart-items");
-const cartEmpty = document.querySelector(".cart-empty");
-const cartStatus = document.querySelector(".cart-status");
-const cartDialog = document.querySelector("#order-cart");
-const cartOpenButtons = document.querySelectorAll("[data-open-cart]");
-const cartClose = document.querySelector(".cart-close");
-const menuPagePrevious = document.querySelector(".menu-page-previous");
-const menuPageNext = document.querySelector(".menu-page-next");
-const menuPageCount = document.querySelector("#menu-page-count");
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+  if (!link) return;
 
-document.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape") {
-    return;
-  }
+  if (navigation?.contains(link)) closeNavigation();
 
-  closeNavigation();
-  if (cartDialog instanceof HTMLDialogElement && cartDialog.open) {
-    cartDialog.close();
+  const href = link.getAttribute("href");
+  if (!href?.startsWith("#") || link.hasAttribute("data-open-cart")) return;
+
+  const target = $(href);
+  if (target) {
+    event.preventDefault();
+    target.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth" });
   }
 });
 
-if (dishGrid && menuPagePrevious && menuPageNext && menuPageCount) {
-  const dishes = [...dishGrid.querySelectorAll(".dish-item")];
-  let currentPage = 0;
-  let itemsPerPage = 0;
-  const menuSearchInput = document.querySelector("#menu-search-input");
-
-  function renderDishPage() {
-    if (document.body.classList.contains("menu-page")) {
-      const query = menuSearchInput?.value.trim().toLowerCase() || "";
-      const matchingDishes = dishes.filter((dish) => dish.textContent.toLowerCase().includes(query));
-      itemsPerPage = 8;
-      const pageTotal = Math.max(1, Math.ceil(matchingDishes.length / itemsPerPage));
-      currentPage = Math.max(0, Math.min(currentPage, pageTotal - 1));
-      const firstDish = currentPage * itemsPerPage;
-
-      dishes.forEach((dish) => {
-        dish.hidden = true;
-      });
-      matchingDishes.forEach((dish, index) => {
-        dish.hidden = index < firstDish || index >= firstDish + itemsPerPage;
-      });
-
-      menuPageCount.textContent = `Page ${currentPage + 1} of ${pageTotal}`;
-      menuPagePrevious.disabled = currentPage === 0;
-      menuPageNext.disabled = currentPage === pageTotal - 1;
-      return;
-    }
-
-    const columns = getComputedStyle(dishGrid).gridTemplateColumns.trim().split(/\s+/).length;
-    const nextItemsPerPage = columns * 2;
-
-    if (itemsPerPage > 0) {
-      currentPage = Math.floor((currentPage * itemsPerPage) / nextItemsPerPage);
-    }
-
-    itemsPerPage = nextItemsPerPage;
-    const pageTotal = Math.ceil(dishes.length / itemsPerPage);
-    currentPage = Math.max(0, Math.min(currentPage, pageTotal - 1));
-    const firstDish = currentPage * itemsPerPage;
-
-    dishes.forEach((dish, index) => {
-      dish.hidden = index < firstDish || index >= firstDish + itemsPerPage;
-    });
-
-    menuPageCount.textContent = `Page ${currentPage + 1} of ${pageTotal}`;
-    menuPagePrevious.disabled = currentPage === 0;
-    menuPageNext.disabled = currentPage === pageTotal - 1;
-  }
-
-  menuPagePrevious.addEventListener("click", () => {
-    currentPage -= 1;
-    renderDishPage();
-  });
-  menuPageNext.addEventListener("click", () => {
-    currentPage += 1;
-    renderDishPage();
-  });
-  menuSearchInput?.addEventListener("input", () => {
-    currentPage = 0;
-    renderDishPage();
-  });
-  if (!document.body.classList.contains("menu-page")) {
-    [window.matchMedia("(max-width: 900px)"), window.matchMedia("(max-width: 620px)")].forEach((breakpoint) => {
-      breakpoint.addEventListener("change", renderDishPage);
-    });
-  }
-  renderDishPage();
+// Reduced-motion video
+const welcomeVideo = $(".welcome-video");
+if (welcomeVideo && reducedMotion.matches) {
+  welcomeVideo.pause();
+  welcomeVideo.removeAttribute("autoplay");
 }
 
-const menuStoryScroll = document.querySelector(".menu-story-scroll");
-const menuStoryTrack = document.querySelector(".menu-story-track");
-const menuFeaturePanels = [...document.querySelectorAll(".menu-feature-panel")];
-
-if (menuStoryScroll && menuStoryTrack) {
-  let menuStoryFrame = 0;
-
-  function updateMenuStory() {
-    menuStoryFrame = 0;
-    const bounds = menuStoryScroll.getBoundingClientRect();
-    const scrollRange = Math.max(1, menuStoryScroll.offsetHeight - window.innerHeight);
-    const progress = Math.max(0, Math.min(1, -bounds.top / scrollRange));
-    const availableTravel = Math.max(0, menuStoryTrack.scrollWidth - window.innerWidth);
-    menuStoryTrack.style.transform = `translate3d(${-progress * availableTravel}px, 0, 0)`;
-
-    const viewportCenter = window.innerWidth / 2;
-    menuFeaturePanels.forEach((panel) => {
-      const panelBounds = panel.getBoundingClientRect();
-      const panelCenter = panelBounds.left + panelBounds.width / 2;
-      const distance = Math.min(1, Math.abs(panelCenter - viewportCenter) / viewportCenter);
-      const scale = 1.04 - distance * 0.1;
-      panel.style.setProperty("--panel-scale", scale.toFixed(3));
-    });
+// Reservation form
+const reservationForm = $(".reservation-form");
+if (reservationForm) {
+  const dateInput = $('input[type="date"]', reservationForm);
+  if (dateInput) {
+    const today = new Date();
+    dateInput.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+      .toISOString()
+      .split("T")[0];
   }
 
-  function requestMenuStoryUpdate() {
-    if (!menuStoryFrame) {
-      menuStoryFrame = window.requestAnimationFrame(updateMenuStory);
-    }
-  }
-
-  window.addEventListener("scroll", requestMenuStoryUpdate, { passive: true });
-  window.addEventListener("resize", requestMenuStoryUpdate);
-  updateMenuStory();
+  reservationForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    $(".reservation-status", reservationForm).textContent =
+      "Thank you. Your reservation request has been received.";
+    reservationForm.reset();
+  });
 }
+
+// Menu search
+const menuSearch = $("#menu-search-input");
+if (menuSearch) {
+  menuSearch.addEventListener("input", () => {
+    const query = menuSearch.value.trim().toLowerCase();
+    $$(".category-menu-section").forEach((section) => {
+      let matches = 0;
+      $$(".dish-item", section).forEach((dish) => {
+        const visible = !query || dish.textContent.toLowerCase().includes(query);
+        dish.hidden = !visible;
+        if (visible) matches += 1;
+      });
+      section.hidden = Boolean(query) && matches === 0;
+    });
+  });
+}
+
+// Keep the home menu compact
+const dishGrid = $(".dish-grid");
+if (dishGrid && !document.body.classList.contains("menu-page")) {
+  $$(".dish-item", dishGrid).slice(8).forEach((dish) => {
+    dish.hidden = true;
+  });
+}
+
+// Menu story horizontal track
+const storyScroll = $(".menu-story-scroll");
+const storyTrack = $(".menu-story-track");
+const storyPanels = $$(".menu-feature-panel");
+if (storyScroll && storyTrack) {
+  let frame = 0;
+  const updateStory = () => {
+    frame = 0;
+    const bounds = storyScroll.getBoundingClientRect();
+    const range = Math.max(1, storyScroll.offsetHeight - innerHeight);
+    const progress = Math.max(0, Math.min(1, -bounds.top / range));
+    const travel = Math.max(0, storyTrack.scrollWidth - innerWidth);
+    storyTrack.style.transform = `translate3d(${-progress * travel}px, 0, 0)`;
+
+    const center = innerWidth / 2;
+    storyPanels.forEach((panel) => {
+      const bounds = panel.getBoundingClientRect();
+      const distance = Math.min(1, Math.abs(bounds.left + bounds.width / 2 - center) / center);
+      panel.style.setProperty("--panel-scale", (1.04 - distance * 0.1).toFixed(3));
+    });
+  };
+  const requestStoryUpdate = () => {
+    if (!frame) frame = requestAnimationFrame(updateStory);
+  };
+  addEventListener("scroll", requestStoryUpdate, { passive: true });
+  addEventListener("resize", requestStoryUpdate);
+  updateStory();
+}
+
+// Order cart
+const cartDialog = $("#order-cart");
+const cartItems = $(".cart-items");
+const cartEmpty = $(".cart-empty");
+const cartStatus = $(".cart-status");
+const cartCounts = $$("[data-cart-count], #cart-footer-count");
 
 if (cartDialog instanceof HTMLDialogElement) {
-  cartDialog.addEventListener("close", () => {
-    document.documentElement.classList.remove("cart-dialog-open");
-  });
-
-  cartOpenButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      if (!cartDialog.open) {
-        cartDialog.showModal();
-        document.documentElement.classList.add("cart-dialog-open");
-      }
-    });
-  });
-
-  cartClose.addEventListener("click", () => cartDialog.close());
-  cartDialog.addEventListener("click", (event) => {
-    if (event.target === cartDialog) {
-      cartDialog.close();
+  const openCart = (event) => {
+    event?.preventDefault();
+    if (!cartDialog.open) {
+      cartDialog.showModal();
+      document.documentElement.classList.add("cart-dialog-open");
     }
+  };
+
+  $$("[data-open-cart]").forEach((button) => button.addEventListener("click", openCart));
+  $(".cart-close", cartDialog)?.addEventListener("click", () => cartDialog.close());
+  cartDialog.addEventListener("close", () => document.documentElement.classList.remove("cart-dialog-open"));
+  cartDialog.addEventListener("click", (event) => {
+    if (event.target === cartDialog) cartDialog.close();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && cartDialog.open) cartDialog.close();
   });
 }
 
-if (dishGrid && cartFooterCount && cartItems && cartEmpty && cartStatus) {
+if (cartDialog && cartItems && cartEmpty && cartStatus) {
   const cart = new Map();
 
-  dishGrid.querySelectorAll("[data-add-to-cart]").forEach((button) => {
+  $$("[data-add-to-cart]").forEach((button) => {
     const card = button.closest(".dish-item");
-    const name = card && card.querySelector("h3")?.textContent.trim();
-    if (!card || !name) {
-      return;
-    }
+    const name = $("h3", card)?.textContent.trim();
+    if (!card || !name) return;
 
     const controls = document.createElement("div");
     controls.className = "dish-quantity";
     controls.setAttribute("role", "group");
     controls.setAttribute("aria-label", `${name} quantity`);
 
-    const removeButton = document.createElement("button");
-    removeButton.className = "dish-quantity-button";
-    removeButton.type = "button";
-    removeButton.dataset.quantityChange = "-1";
-    removeButton.setAttribute("aria-label", `Remove one ${name}`);
-    removeButton.disabled = true;
-    removeButton.textContent = "−";
+    const remove = document.createElement("button");
+    remove.className = "dish-quantity-button";
+    remove.type = "button";
+    remove.dataset.quantityChange = "-1";
+    remove.setAttribute("aria-label", `Remove one ${name}`);
+    remove.disabled = true;
+    remove.textContent = "−";
 
     const quantity = document.createElement("span");
     quantity.className = "dish-quantity-count";
@@ -226,208 +177,154 @@ if (dishGrid && cartFooterCount && cartItems && cartEmpty && cartStatus) {
     button.setAttribute("aria-label", `Add one ${name} to your order`);
     button.textContent = "+";
     button.replaceWith(controls);
-    controls.append(removeButton, quantity, button);
+    controls.append(remove, quantity, button);
   });
 
-  function renderCart(statusMessage) {
-    let itemCount = 0;
+  const renderCart = (message = "") => {
+    let count = 0;
     cartItems.replaceChildren();
 
-    dishGrid.querySelectorAll(".dish-item").forEach((card) => {
+    $$(".dish-item").forEach((card) => {
       const quantity = cart.get(card.dataset.dishId)?.quantity || 0;
-      const quantityLabel = card.querySelector("[data-dish-quantity]");
-      const removeButton = card.querySelector('[data-quantity-change="-1"]');
-      quantityLabel.textContent = String(quantity);
-      removeButton.disabled = quantity === 0;
+      $("[data-dish-quantity]", card).textContent = quantity;
+      $('[data-quantity-change="-1"]', card).disabled = quantity === 0;
     });
 
     cart.forEach((item, id) => {
-      itemCount += item.quantity;
-
+      count += item.quantity;
       const row = document.createElement("li");
       row.dataset.cartItemId = id;
-
-      const details = document.createElement("div");
-      const name = document.createElement("p");
-      name.className = "cart-item-name";
-      name.textContent = item.name;
-
-      const quantity = document.createElement("span");
-      quantity.className = "cart-item-quantity";
-      quantity.textContent = `Quantity: ${item.quantity}`;
-      details.append(name, quantity);
-
-      const removeButton = document.createElement("button");
-      removeButton.className = "cart-remove";
-      removeButton.type = "button";
-      removeButton.dataset.removeFromCart = "";
-      removeButton.setAttribute("aria-label", `Remove ${item.name} from your order`);
-      removeButton.textContent = "Remove";
-
-      row.append(details, removeButton);
+      row.innerHTML = `
+        <div>
+          <p class="cart-item-name">${item.name}</p>
+          <span class="cart-item-quantity">Quantity: ${item.quantity}</span>
+        </div>
+        <button class="cart-remove" type="button" data-remove-from-cart aria-label="Remove ${item.name} from your order">Remove</button>`;
       cartItems.append(row);
     });
 
-    cartFooterCount.textContent = String(itemCount);
+    cartCounts.forEach((element) => {
+      if (element.matches("[data-cart-count]")) {
+        element.textContent = count ? ` (${count})` : "";
+        element.hidden = count === 0;
+      } else {
+        element.textContent = count;
+      }
+    });
     cartEmpty.hidden = cart.size > 0;
-    cartStatus.textContent = statusMessage;
-  }
+    cartStatus.textContent = message;
+  };
 
-  dishGrid.addEventListener("click", (event) => {
-    if (!(event.target instanceof Element)) {
-      return;
-    }
-
+  document.addEventListener("click", (event) => {
     const changeButton = event.target.closest("[data-quantity-change]");
-    const card = changeButton && changeButton.closest(".dish-item");
-    const id = card && card.dataset.dishId;
-    const name = card && card.querySelector("h3")?.textContent.trim();
-    const change = changeButton && Number(changeButton.dataset.quantityChange);
+    if (changeButton) {
+      const card = changeButton.closest(".dish-item");
+      const id = card?.dataset.dishId;
+      const name = $("h3", card)?.textContent.trim();
+      const change = Number(changeButton.dataset.quantityChange);
+      if (!id || !name || ![1, -1].includes(change)) return;
 
-    if (!changeButton || !id || !name || (change !== 1 && change !== -1)) {
-      return;
-    }
+      const item = cart.get(id);
+      if (change === 1) cart.set(id, { name, quantity: (item?.quantity || 0) + 1 });
+      else if (item?.quantity > 1) item.quantity -= 1;
+      else cart.delete(id);
 
-    const item = cart.get(id);
-    if (change === 1 && item) {
-      item.quantity += 1;
-    } else if (change === 1) {
-      cart.set(id, { name, quantity: 1 });
-    } else if (item && item.quantity > 1) {
-      item.quantity -= 1;
-    } else if (item) {
-      cart.delete(id);
-    }
-
-    const quantity = cart.get(id)?.quantity || 0;
-    const statusMessage = change === 1
-      ? `${name} added to your order. Quantity: ${quantity}.`
-      : quantity
-        ? `${name} quantity reduced to ${quantity}.`
-        : `${name} removed from your order.`;
-    renderCart(statusMessage);
-  });
-
-  cartItems.addEventListener("click", (event) => {
-    if (!(event.target instanceof Element)) {
+      const quantity = cart.get(id)?.quantity || 0;
+      const message = change === 1
+        ? `${name} added to your order. Quantity: ${quantity}.`
+        : quantity
+          ? `${name} quantity reduced to ${quantity}.`
+          : `${name} removed from your order.`;
+      renderCart(message);
       return;
     }
 
     const removeButton = event.target.closest("[data-remove-from-cart]");
-    const row = removeButton && removeButton.closest("[data-cart-item-id]");
-    const id = row && row.dataset.cartItemId;
-    const item = id && cart.get(id);
-
-    if (!removeButton || !id || !item) {
-      return;
+    const row = removeButton?.closest("[data-cart-item-id]");
+    const id = row?.dataset.cartItemId;
+    if (removeButton && id && cart.has(id)) {
+      const name = cart.get(id).name;
+      cart.delete(id);
+      renderCart(`${name} removed from your order.`);
     }
-
-    cart.delete(id);
-    renderCart(`${item.name} removed from your order.`);
   });
+
+  renderCart();
 }
 
-const mealShowcase = document.querySelector(".meal-showcase");
-const mealShowcaseSlides = document.querySelector(".meal-showcase-slides");
-const mealShowcaseTitle = document.querySelector("#meal-showcase-title");
-const mealShowcasePrice = document.querySelector("#meal-showcase-price");
-const mealShowcaseCount = document.querySelector("#meal-showcase-count");
-const mealShowcasePrevious = document.querySelector("[data-meal-previous]");
-const mealShowcaseNext = document.querySelector("[data-meal-next]");
+// Home meal showcase
+const showcase = $(".meal-showcase");
+if (showcase && dishGrid) {
+  const slidesContainer = $(".meal-showcase-slides", showcase);
+  const title = $("#meal-showcase-title", showcase);
+  const price = $("#meal-showcase-price", showcase);
+  const count = $("#meal-showcase-count", showcase);
+  const previous = $('[data-meal-previous]', showcase);
+  const next = $('[data-meal-next]', showcase);
+  const cards = $$(".dish-item", dishGrid);
 
-if (
-  dishGrid &&
-  mealShowcase &&
-  mealShowcaseSlides &&
-  mealShowcaseTitle &&
-  mealShowcasePrice &&
-  mealShowcaseCount &&
-  mealShowcasePrevious &&
-  mealShowcaseNext
-) {
-  const dishCards = [...dishGrid.querySelectorAll(".dish-item")];
-  const meals = dishCards.map((dish, index) => {
-    const sourceImage = dish.querySelector("img");
-    const name = dish.querySelector("h3").textContent.trim();
-    const price = dish.querySelector(".dish-order-row > span").textContent.trim();
+  const meals = cards.map((card, index) => {
+    const name = $("h3", card).textContent.trim();
+    const mealPrice = $(".dish-order-row > span", card).textContent.trim();
     const slide = document.createElement("figure");
-    const image = sourceImage.cloneNode();
-
+    const image = $("img", card).cloneNode();
     slide.className = `meal-showcase-slide${index === 0 ? " is-active" : ""}`;
-    slide.setAttribute("role", "group");
-    slide.setAttribute("aria-roledescription", "slide");
-    slide.setAttribute("aria-label", `${index + 1} of ${dishCards.length}: ${name}`);
     slide.setAttribute("aria-hidden", String(index !== 0));
-    image.loading = "lazy";
     slide.append(image);
-    mealShowcaseSlides.append(slide);
-
-    return { slide, name, price };
+    slidesContainer.append(slide);
+    return { slide, name, price: mealPrice };
   });
 
-  let activeMeal = 0;
+  let active = 0;
   let autoplayTimer = 0;
   let transitionTimer = 0;
-  let isVisible = false;
+  let visible = false;
 
-  function scheduleAutoplay() {
-    window.clearTimeout(autoplayTimer);
-    autoplayTimer = 0;
-
-    if (prefersReducedMotion.matches || !isVisible || document.hidden) {
-      return;
+  const scheduleAutoplay = () => {
+    clearTimeout(autoplayTimer);
+    if (!reducedMotion.matches && visible && !document.hidden) {
+      autoplayTimer = setTimeout(() => showMeal(active + 1, 1), 6000);
     }
-
-    autoplayTimer = window.setTimeout(() => showMeal(activeMeal + 1, 1), 6000);
-  }
+  };
 
   function showMeal(index, direction) {
-    const nextMeal = (index + meals.length) % meals.length;
-    if (nextMeal === activeMeal) {
-      return;
-    }
+    const nextIndex = (index + meals.length) % meals.length;
+    if (nextIndex === active) return;
+    clearTimeout(transitionTimer);
+    meals.forEach(({ slide }) => slide.className = slide.className
+      .replace(/\s(is-entering|is-leaving)-(next|previous)/g, ""));
 
-    window.clearTimeout(transitionTimer);
-    meals.forEach(({ slide }) => {
-      slide.classList.remove(
-        "is-entering-next",
-        "is-entering-previous",
-        "is-leaving-next",
-        "is-leaving-previous",
-      );
-    });
-
-    const outgoing = meals[activeMeal].slide;
-    const incoming = meals[nextMeal];
-    const enteringClass = direction > 0 ? "is-entering-next" : "is-entering-previous";
-    const leavingClass = direction > 0 ? "is-leaving-next" : "is-leaving-previous";
+    const outgoing = meals[active].slide;
+    const incoming = meals[nextIndex].slide;
+    const enter = direction > 0 ? "is-entering-next" : "is-entering-previous";
+    const leave = direction > 0 ? "is-leaving-next" : "is-leaving-previous";
 
     outgoing.classList.remove("is-active");
-    outgoing.classList.add(leavingClass);
+    outgoing.classList.add(leave);
     outgoing.setAttribute("aria-hidden", "true");
-    incoming.slide.classList.add("is-active", enteringClass);
-    incoming.slide.setAttribute("aria-hidden", "false");
+    incoming.classList.add("is-active", enter);
+    incoming.setAttribute("aria-hidden", "false");
 
-    activeMeal = nextMeal;
-    mealShowcaseTitle.textContent = incoming.name;
-    mealShowcasePrice.textContent = `Sample price: ${incoming.price}`;
-    mealShowcaseCount.textContent = `${String(activeMeal + 1).padStart(2, "0")} / ${String(meals.length).padStart(2, "0")}`;
-
-    transitionTimer = window.setTimeout(() => {
-      outgoing.classList.remove(leavingClass);
-      incoming.slide.classList.remove(enteringClass);
+    active = nextIndex;
+    title.textContent = meals[active].name;
+    price.textContent = `Sample price: ${meals[active].price}`;
+    count.textContent = `${String(active + 1).padStart(2, "0")} / ${String(meals.length).padStart(2, "0")}`;
+    transitionTimer = setTimeout(() => {
+      outgoing.classList.remove(leave);
+      incoming.classList.remove(enter);
     }, 950);
     scheduleAutoplay();
   }
 
-  mealShowcasePrevious.addEventListener("click", () => showMeal(activeMeal - 1, -1));
-  mealShowcaseNext.addEventListener("click", () => showMeal(activeMeal + 1, 1));
-
+  previous.addEventListener("click", () => showMeal(active - 1, -1));
+  next.addEventListener("click", () => showMeal(active + 1, 1));
   document.addEventListener("visibilitychange", scheduleAutoplay);
-  prefersReducedMotion.addEventListener("change", scheduleAutoplay);
-
+  reducedMotion.addEventListener("change", scheduleAutoplay);
   new IntersectionObserver(([entry]) => {
-    isVisible = entry.isIntersecting;
+    visible = entry.isIntersecting;
     scheduleAutoplay();
-  }, { threshold: 0.35 }).observe(mealShowcase);
+  }, { threshold: 0.35 }).observe(showcase);
 }
+
+const footerYear = $("#footer-year");
+if (footerYear) footerYear.textContent = new Date().getFullYear();
