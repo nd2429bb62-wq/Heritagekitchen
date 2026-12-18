@@ -3741,6 +3741,27 @@ textarea {
   }
 }
 
+.home-menu-story {
+  background: #0b2520;
+}
+
+@media (max-width: 620px) {
+  .home-menu-story .menu-feature-panel {
+    width: 86vw;
+    height: 72vh;
+    padding: 28px;
+  }
+
+  .home-menu-story .menu-feature-panel h2 {
+    font-size: clamp(2.5rem, 12vw, 4.2rem);
+  }
+
+  .home-menu-story .menu-feature-panel > p:last-child {
+    margin-top: 18px;
+    font-size: 0.92rem;
+  }
+}
+
 /* Unified interactive states for every control */
 :root {
   --hover-gold: #ffd978;
