@@ -34,7 +34,7 @@
       <section class="menu-page-hero" aria-labelledby="menu-page-title">
         <p>From our kitchen</p>
         <h1 id="menu-page-title">Nigerian dishes, ready to share.</h1>
-        <span>Sample prices in NGN · final prices confirmed before ordering</span>
+        <span>Prices in NGN</span>
         <label class="menu-hero-search">
           <span class="visually-hidden">Search dishes</span>
           <input id="menu-search-input" type="search" placeholder="Search dishes" autocomplete="off">
@@ -92,8 +92,9 @@
         <div class="cart-panel-header"><h3 id="order-cart-title">Your order</h3><button class="cart-close" type="button" aria-label="Close order">×</button></div>
         <p class="cart-empty">Your order is empty. Choose a dish to get started.</p>
         <ul class="cart-items" aria-label="Dishes in your order"></ul>
-        <p class="cart-note" id="cart-note">Menu prices are sample estimates. We’ll confirm your final total before ordering; online checkout isn’t available yet.</p>
-        <button class="checkout-button" type="button" disabled>Checkout unavailable</button>
+        <p class="cart-total">Total: <strong id="cart-total">₦0</strong></p>
+        <p class="cart-note" id="cart-note">Review your dishes and total before proceeding.</p>
+        <button class="checkout-button" type="button" data-checkout disabled>Proceed to checkout</button>
       </dialog>
       <p class="cart-status visually-hidden" role="status" aria-live="polite"></p>
 

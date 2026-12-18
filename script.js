@@ -103,7 +103,21 @@ document.addEventListener("keydown", e => {
 
 const cartItems = $(".cart-items");
 if (dialog && cartItems) {
-  const cart = new Map();
+  const cartStorageKey = "heritage-kitchen-cart";
+  let savedCart = [];
+  try {
+    savedCart = JSON.parse(localStorage.getItem(cartStorageKey) || "[]");
+  } catch {
+    savedCart = [];
+  }
+  const cart = new Map(savedCart.filter(item => item?.id && item?.name).map(item => [item.id, item]));
+  const saveCart = () => {
+    try {
+      localStorage.setItem(cartStorageKey, JSON.stringify([...cart].map(([id, item]) => ({ id, ...item }))));
+    } catch {
+      // Storage can be unavailable for local or privacy-restricted browsing.
+    }
+  };
   $$("[data-add-to-cart]").forEach(button => {
     const card = button.closest(".dish-item");
     const name = $("h3", card)?.textContent.trim();
@@ -133,6 +147,7 @@ if (dialog && cartItems) {
 
   const renderCart = (message = "") => {
     let count = 0;
+    let total = 0;
     cartItems.replaceChildren();
     $$(".dish-item").forEach(card => {
       const quantity = cart.get(card.dataset.dishId)?.quantity || 0;
@@ -141,6 +156,7 @@ if (dialog && cartItems) {
     });
     cart.forEach((item, id) => {
       count += item.quantity;
+      total += item.price * item.quantity;
       const row = document.createElement("li");
       row.dataset.cartItemId = id;
       row.innerHTML = `<div><p class="cart-item-name">${item.name}</p><span class="cart-item-quantity">Quantity: ${item.quantity}</span></div><button class="cart-remove" type="button" data-remove-from-cart aria-label="Remove ${item.name} from your order">Remove</button>`;
@@ -153,7 +169,12 @@ if (dialog && cartItems) {
       } else el.textContent = count;
     });
     $(".cart-empty").hidden = !!cart.size;
+    cartItems.hidden = !cart.size;
+    $("#cart-total").textContent = `₦${total.toLocaleString("en-NG")}`;
+    const checkout = $(".checkout-button");
+    if (checkout) checkout.disabled = !count;
     $(".cart-status").textContent = message;
+    saveCart();
   };
   document.addEventListener("click", e => {
     const change = e.target.closest("[data-quantity-change]");
@@ -161,9 +182,10 @@ if (dialog && cartItems) {
       const card = change.closest(".dish-item");
       const id = card.dataset.dishId;
       const name = $("h3", card).textContent.trim();
+      const price = Number($(".dish-order-row > span", card).textContent.replace(/[^\d]/g, ""));
       const amount = Number(change.dataset.quantityChange);
       const item = cart.get(id);
-      if (amount === 1) cart.set(id, { name, quantity: (item?.quantity || 0) + 1 });
+      if (amount === 1) cart.set(id, { name, price, quantity: (item?.quantity || 0) + 1 });
       else if (item?.quantity > 1) item.quantity--;
       else cart.delete(id);
       const quantity = cart.get(id)?.quantity || 0;
@@ -177,6 +199,10 @@ if (dialog && cartItems) {
       cart.delete(id);
       renderCart(`${name} removed from your order.`);
     }
+  });
+  $(".checkout-button")?.addEventListener("click", () => {
+    const total = $("#cart-total")?.textContent || "₦0";
+    renderCart(`Your order is ready to proceed. Total: ${total}.`);
   });
   renderCart();
 }
@@ -216,7 +242,7 @@ if (showcase && dishGrid) {
     incoming.slide.setAttribute("aria-hidden", "false");
     active = next;
     title.textContent = incoming.name;
-    price.textContent = `Sample price: ${incoming.price}`;
+    price.textContent = incoming.price;
     counter.textContent = `${String(active + 1).padStart(2, "0")} / ${String(meals.length).padStart(2, "0")}`;
     setTimeout(() => {
       outgoing.className = outgoing.className.replace(/\s(is-entering|is-leaving)-(next|previous)/g, "");

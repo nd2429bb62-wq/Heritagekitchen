@@ -1442,7 +1442,7 @@ button:focus-visible {
 .order-cart {
   position: fixed;
   inset: 0 0 0 auto;
-  width: min(500px, 100vw);
+  width: 32vw;
   max-width: none;
   height: 100vh;
   height: 100dvh;
@@ -1520,23 +1520,40 @@ html.cart-dialog-open body {
 
 .cart-items {
   display: grid;
-  flex: 1 1 auto;
-  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1 1 0;
+  min-height: 120px;
   max-height: none;
   gap: 10px;
   margin: 0;
   padding: 0;
+  align-content: start;
   overflow-y: auto;
   list-style: none;
 }
 
 .cart-items li {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  grid-template-rows: min-content;
+  width: 100%;
+  min-height: 64px;
+  height: auto;
+  align-items: start;
   gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(24, 60, 52, 0.14);
+  padding: 12px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(24, 60, 52, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 248, 232, 0.72);
+  box-shadow: 0 8px 24px rgba(16, 46, 40, 0.08);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.cart-items li > div {
+  grid-column: 1;
+  min-width: 0;
 }
 
 .cart-item-name {
@@ -1544,6 +1561,7 @@ html.cart-dialog-open body {
   font-size: 0.9rem;
   font-weight: 700;
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .cart-item-quantity {
@@ -1554,7 +1572,12 @@ html.cart-dialog-open body {
 }
 
 .cart-remove {
-  padding: 4px 0;
+  grid-column: 2;
+  align-self: start;
+  justify-self: end;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 4px 15px 4px 0;
   border: 0;
   background: transparent;
   color: #82511c;
@@ -1569,6 +1592,17 @@ html.cart-dialog-open body {
   margin: 18px 0 12px;
 }
 
+.cart-total {
+  margin: 18px 0 0;
+  color: var(--green-deep);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.cart-total strong {
+  font-variant-numeric: tabular-nums;
+}
+
 .checkout-button {
   width: 100%;
   min-height: 46px;
@@ -1579,6 +1613,13 @@ html.cart-dialog-open body {
   cursor: not-allowed;
   font: inherit;
   font-weight: 700;
+}
+
+.checkout-button:not(:disabled) {
+  border-color: var(--green-deep);
+  background: var(--green-deep);
+  color: var(--paper);
+  cursor: pointer;
 }
 
 @media (max-width: 900px) {
@@ -3811,6 +3852,12 @@ body a:focus-visible,
 body button:not(:disabled):focus-visible {
   outline: 3px solid var(--hover-gold);
   outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .order-cart {
+    width: 100vw;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
