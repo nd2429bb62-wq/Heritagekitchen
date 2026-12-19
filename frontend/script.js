@@ -262,3 +262,27 @@ if (showcase && dishGrid) {
 
 const year = $("#footer-year");
 if (year) year.textContent = new Date().getFullYear();
+
+const revealRoots = $$("main, .site-footer");
+revealRoots.forEach(root => {
+  const candidates = $$(":is(h1,h2,h3,h4,p,a,button,blockquote,address,dt,dd,small,li,img,figure,video,.footer-wordmark)", root)
+    .filter(element => !element.closest(".visually-hidden") && !element.closest(".primary-navigation"));
+  candidates.forEach((element, index) => {
+    element.dataset.scrollReveal = "";
+    element.style.setProperty("--reveal-index", String(index % 9));
+  });
+});
+
+if (!reduceMotion.matches && "IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-revealed");
+      revealObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
+  $$("[data-scroll-reveal]").forEach(element => revealObserver.observe(element));
+} else {
+  $$("[data-scroll-reveal]").forEach(element => element.classList.add("is-revealed"));
+}
+

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#183c34">
     <title>Our Kitchen | Heritage Kitchen</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=footer-current">
     <script src="script.js" defer></script>
   </head>
   <body class="about-page">
@@ -25,7 +25,8 @@
         <a class="nav-link" href="index.html">Home</a>
         <a class="nav-link" href="menu.html">Menu</a>
         <a class="nav-link is-current" href="about.html" aria-current="page">Our kitchen</a>
-        <a class="nav-link" href="#location">Find us</a>
+        <a class="nav-link" href="contact.html">Find us</a>
+        <a class="nav-action" href="#order-cart" data-open-cart aria-haspopup="dialog" aria-controls="order-cart">View order<span class="nav-cart-count" data-cart-count hidden></span></a>
       </nav>
     </header>
 
@@ -160,12 +161,50 @@
           <a href="https://www.tiktok.com/" target="_blank" rel="noreferrer">TikTok <span aria-hidden="true">↗</span></a>
         </div>
       </section>
+
+      <dialog class="order-cart" id="order-cart" aria-labelledby="order-cart-title" aria-describedby="cart-note">
+        <div class="cart-panel-header">
+          <h3 id="order-cart-title">Your order</h3>
+          <button class="cart-close" type="button" aria-label="Close order">×</button>
+        </div>
+        <p class="cart-empty">Your order is empty. Choose a dish to get started.</p>
+        <ul class="cart-items" aria-label="Dishes in your order"></ul>
+        <p class="cart-total">Total: <strong id="cart-total">₦0</strong></p>
+        <p class="cart-note" id="cart-note">Review your dishes and total before proceeding.</p>
+        <button class="checkout-button" type="button" data-checkout disabled>Proceed to checkout</button>
+      </dialog>
+      <p class="cart-status visually-hidden" role="status" aria-live="polite"></p>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-brand"><p class="footer-mark" aria-hidden="true">HK</p><p>Heritage Kitchen</p></div>
-      <div class="footer-message"><p>Come hungry. Leave with a story.</p><a href="#reservations">Reserve your seat <span aria-hidden="true">↗</span></a></div>
-      <div class="footer-details"><p>Nigerian cooking · made for sharing</p><div><a href="menu.html">Menu</a><a href="about.html">Our heritage</a><a href="#location">Find us</a></div><small>© <span id="footer-year">2026</span> Heritage Kitchen</small></div>
+      <div class="footer-top">
+        <div class="footer-news">
+          <h2>Fresh news.<br>Fresh heritage.</h2>
+        </div>
+        <nav class="footer-column" aria-label="Explore">
+          <h3>Explore</h3>
+          <a href="index.html#dishes">Menu</a>
+          <a href="index.html#dishes">Dishes</a>
+          <a href="index.html#heritage">Our Story</a>
+          <a href="about.html">Our Kitchen</a>
+        </nav>
+        <nav class="footer-column" aria-label="Company">
+          <h3>Company</h3>
+          <a href="about.html">Careers</a>
+          <a href="about.html#location">Contact</a>
+          <a href="about.html#reservations">Gatherings</a>
+          <a href="index.html#journal">Journal</a>
+        </nav>
+        <div class="footer-column footer-visit">
+          <h3>Visit</h3>
+          <p>12 Admiralty Way, Lekki</p>
+          <p>Mon–Sat · 12pm–10pm</p>
+          <a href="mailto:hello@heritagekitchen.com">hello@heritagekitchen.com</a>
+          <a href="tel:+2345550142290">+234 (555) 014 2290</a>
+        </div>
+      </div>
+      <div class="footer-wordmark" aria-label="Heritage Kitchen">HERITAGE</div>
+      <small class="footer-copyright">© <span id="footer-year">2026</span> Heritage Kitchen</small>
     </footer>
   </body>
 </html>
